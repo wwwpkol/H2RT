@@ -1,0 +1,73 @@
+{
+  "task": "HRT"
+  , "model": "HRT"
+  , "gpu_ids": [9]
+
+  , "path": {
+    "root": "results_HRT"
+    , "pretrained_netG": null           // path of pretrained model
+  }
+  , "support_dir": "support_data/"
+  , "datasets": {
+    "train": {
+      "name": "train_dataset"
+      , "dataset_type": "amass_p1"
+      , "dataroot": "./data/protocol_1"  // path of training dataset
+      , "dataloader_shuffle": true
+      , "dataloader_num_workers": 1
+      , "dataloader_batch_size": 256 //256
+      , "num_input": 3
+      , "window_size": 21  //41 [9, 3, 3], 21 [9, 3, 1], 11 [6, 3, 1], 81[9, 9, 1]
+      , "resume": false
+
+    }
+    , "test": {
+      "name": "test_dataset"
+      , "dataset_type": "amass_p1"
+      , "dataroot": "./data/protocol_1"  // path of testing dataset
+      , "dataloader_batch_size": 1
+      , "num_input": 3
+      , "window_size": 21
+
+    }
+  }
+
+  , "netG": {
+    "net_type": "HRT",   
+  "input": 81,   //54 + 36 + 27
+  "frame": 21,
+  "betas": 16,
+  "Inv": 66,
+  "output":132,
+  "position":66,
+  "hid_dim": 1024, //1024
+  "layers": 2,  //2
+  "nhead": 8,
+  "skele": 21,
+  "penalty_loss": 0,  
+  "relative_position_loss": 0,  
+
+  "mask": 0, // 0,0.1,0.2,0.3
+
+
+    "init_type": "kaiming_normal"     // "orthogonal" | "normal" | "uniform" | "xavier_normal" | "xavier_uniform" | "kaiming_normal" | "kaiming_uniform"
+    , "init_bn_type": "uniform"         // "uniform" | "constant"
+    , "init_gain": 0.2
+  }
+
+  , "train": {
+      "G_lossfn_type": "l1"             // "l1" preferred | "l2sum" | "l2" | "ssim"
+    , "G_lossfn_weight": 1.0            // default
+    , "G_optimizer_type": "adam"        // fixed, adam is enough
+    , "G_optimizer_lr": 1e-4            // learning rate
+    , "G_optimizer_clipgrad": null      // unused
+    , "G_scheduler_type": "MultiStepLR" // "MultiStepLR" is enough
+    , "G_scheduler_milestones": [30000]
+    , "G_scheduler_gamma": 0.1
+    , "total_step": 100000
+    , "checkpoint_test": 30000        // for testing  100000
+    , "checkpoint_save": 60000          // for saving model 10000
+    , "checkpoint_print": 1000            // for print
+    , "manual_seed": 2905   //null 2905
+  }
+}
